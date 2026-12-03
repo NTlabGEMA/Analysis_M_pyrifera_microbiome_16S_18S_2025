@@ -47,7 +47,7 @@ metagenomics/
 │   ├── 04_FigureS6_functional_redundancy.R
 │   ├── 05_gene_encoding_taxa.R
 │   └── utils.R
-└── results/                              # created by the scripts
+
 ```
 
 ## Requirements
