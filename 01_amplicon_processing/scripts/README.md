@@ -20,7 +20,7 @@ the order in which they were run.
 |---|---|---|
 | `truncLen` | 270, 210 | 250, 210 |
 | `truncQ`, `maxN`, `maxEE` | 2, 0, c(2, 2) | 2, 0, c(2, 2) |
-| ASVs removed if | assigned to chloroplast (Order) or mitochondria (Family) | assigned to the taxa listed in `REMOVE_18S` (`05_filter_asv_tables.R`) |
+| ASVs removed if | assigned to chloroplast (Order) or mitochondria (Family) | assigned to metazoans, plants and seaweeds |
 | Minimum total sequences per ASV | 10 | 5 |
 | Minimum ASVs per sample | not applied | 5 |
 
@@ -43,5 +43,5 @@ and removal of samples with few sequences or ASVs. The manual refinement of
 taxonomic assignments with BLAST was also done outside R.
 
 `05_filter_asv_tables.R` implements the same criteria described in the Methods so
-that the step can be reproduced and audited. The tables used in the manuscript
+that the step can be reproduced and audited (scripts IA generate). The tables used in the manuscript
 are the ones obtained in Excel.
