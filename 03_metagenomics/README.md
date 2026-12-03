@@ -220,47 +220,13 @@ NCBI taxonomy for each `taxid` (3,441 taxa): `genus`, `family`, `order`, `class`
   are reported, together with the number of sites (of 8) in which each was detected.
   Per-site contributions are given in a second table.
 
-## Expected results
-
-Running `run_all.sh` on the files in `data/` prints, and writes to `results/`, the following values reported in the manuscript:
-
-| Result | Manuscript | This code |
-|---|---|---|
-| ANOSIM, morphotype | R = −0.062, p = 0.65 | R = −0.062, p = 0.65 |
-| ANOSIM, genetic cluster | R = −0.062, p = 0.74 | R = −0.062, p = 0.75 |
-| ANOSIM, site | R = 0.40, p = 0.001 | R = 0.408, p = 0.0003 |
-| Symbiotic-lifestyle genes, RPKG per metagenome (N / C / S) | 43.7 ± 86.0 / 18.8 ± 36.2 / 0.2 ± 0.3 | 43.7 ± 86.0 / 18.8 ± 36.2 / 0.2 ± 0.3 |
-| Most abundant COG categories (S, L, M, E, O) | 16 ± 3, 13 ± 4, 8 ± 3, 8 ± 1, 6 ± 3 % | 15.6 ± 2.7, 12.6 ± 4.1, 8.4 ± 2.9, 8.1 ± 1.4, 6.3 ± 2.7 % |
-| Mean BC among sites, functional profiles | 0.38 | 0.382 |
-| Mean BC among sites, gene-encoding genera | 0.63 | 0.632 |
-| Site pairs with BC<sub>taxonomic</sub> > BC<sub>functional</sub> | 27 of 28 | 27 of 28 (exception: Navidad–Topocalma, ΔBC = −0.002) |
-| Mean ΔBC (jackknife SE) | – | 0.250 (0.060); range 0.210–0.289 when any one site is removed |
-| Main genus encoding GH29 | *Rhodopirellula* | *Rhodopirellula* (39.3 % of GH29 RPKG) |
-| Main genus encoding vitamin B12 genes | *Hellea*, detected at all sites | *Hellea* (22.5 %; 8 of 8 sites) |
-
-ANOSIM and PERMANOVA p-values come from permutations. They can vary slightly with the
-random seed, the number of permutations and the vegan version. The test statistics
-(R, F, R²) and all Bray–Curtis values are deterministic.
-
-## Upstream processing (not included here)
-
-The input tables were generated from the raw metagenomes as described in the Methods of the
-manuscript:
-
-1. Adapter and quality trimming (Q < 28) with Skewer v0.0.2 and BBDuk v38.18.
-2. Removal of host reads (*M. pyrifera* genome GCA_031763025.1) and of rRNA reads (SILVA) with BBDuk.
-3. Assembly with SPAdes v3.15.5 (`--meta --only-assembler`, k = 21–121).
-4. ORF prediction with Prodigal v2.6.3.
-5. Functional annotation against eggNOG v6, KEGG Orthology, COG-20 and CAZy.
-6. Gene abundances calculated from high-quality reads mapped to ORFs, normalised by gene length and genome equivalents (RPKG).
-7. Taxonomic assignment of each gene from the NCBI taxid of its eggNOG-mapper seed ortholog.
 
 ## Data availability
 
 Raw metagenomes are available in the NCBI SRA under BioProject
 [PRJNA1210579](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1210579). The amplicon data
 (16S rRNA: PRJNA1169779; 18S rRNA: PRJNA1197223) are processed by the scripts in the
-`scripts/` folder at the root of this repository.
+`01_amplicon_processing/` folder at the root of this repository.
 
 ## Citation
 
