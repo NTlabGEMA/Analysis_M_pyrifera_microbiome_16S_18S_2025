@@ -1,7 +1,12 @@
 # Analysis of the *Macrocystis pyrifera* holobiont microbiome (16S/18S rRNA genes and metagenomes)
 
-Code used to process and analyse the amplicon and shotgun metagenomic data of the
-*Macrocystis pyrifera* microbiome study.
+This repository contains the scripts and data tables that reproduce the amplicon, stadistic and metagenomic analyzes, and most of figures and tables of:
+
+> Parada-Pozo G.\*, Rodríguez-Valdecantos G.\*, Moreno-Pino M., Guajardo E., Faugeron S.,
+> Camus C., Trefault N. *Bacterial and microbial eukaryotic communities of the giant kelp
+> Macrocystis pyrifera are origin site-structured with conserved functions.* mSystems
+> (under review, manuscript mSystems00867-26). \*Equal contribution.
+
 
 | Folder | Content |
 |---|---|
@@ -9,18 +14,3 @@ Code used to process and analyse the amplicon and shotgun metagenomic data of th
 | `02_amplicon_statistics/` | Diversity, community composition, differential abundance and RDA of the amplicon data |
 | `03_metagenomics/` | Metagenome processing, functional annotation and functional analyses |
 
-## Software
-
-QIIME2 2022.2, cutadapt, DADA2 1.26.0 (R 4.2.2), SILVA NR99 v138.1, PR2 v5.0.1, phyloseq,
-ggplot2, vegan. The exact versions used in each step are saved in the
-`sessionInfo*.txt` files written by the scripts.
-
-## Run
-
-```bash
-cd 01_amplicon_processing
-bash run_amplicon_pipeline.sh 16S      # and 18S
-cd ..
-Rscript figures/01_make_site_tables.R 16S 01_amplicon_processing/out_16S data/sample_metadata.tsv
-Rscript figures/02_taxonomy_barplots_16S.R
-```
