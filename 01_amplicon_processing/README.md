@@ -1,4 +1,4 @@
-This folder contains the R scripts that reproduce the amplicon analyzes of:
+This folder contains the R scripts that reproduce the amplicon analyzes and script to figure 2 of:
 
 > Parada-Pozo G.\*, Rodríguez-Valdecantos G.\*, Moreno-Pino M., Guajardo E., Faugeron S.,
 > Camus C., Trefault N. *Bacterial and microbial eukaryotic communities of the giant kelp
